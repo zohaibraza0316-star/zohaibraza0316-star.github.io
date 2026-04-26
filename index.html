@@ -1,845 +1,554 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Raza Quran Academy | Online Tutor</title>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raza Quran Academy | Premium Online Tutor</title>
+    
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-        <style>
-            /* --- 1. BASIC RESET & COLORS --- */
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            }
-
-            :root {
-                --primary-green: #064e3b; /* Dark Green */
-                --accent-green: #10b981; /* Light Green */
-                --text-dark: #1f2937;
-                --bg-light: #f9fafb;
-                --white: #ffffff;
-            }
-
-            body {
-                background-color: var(--bg-light);
-                color: var(--text-dark);
-                line-height: 1.6;
-            }
-
-            /* --- 2. NAVBAR STYLING --- */
-            .navbar {
-                background: var(--white);
-                padding: 15px 5%;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-                position: sticky;
-                top: 0;
-                z-index: 1000;
-            }
-
-            .logo {
-                font-size: 24px;
-                font-weight: bold;
-                color: var(--primary-green);
-                display: flex;
-                align-items: center;
-                gap: 8px;
-            }
-
-            .logo span {
-                color: var(--accent-green);
-            }
-
-            .nav-links {
-                display: flex;
-                gap: 25px;
-                align-items: center;
-            }
-
-            .nav-links a {
-                text-decoration: none;
-                color: var(--text-dark);
-                font-weight: 500;
-                transition: 0.3s;
-            }
-
-            .nav-links a:hover {
-                color: var(--accent-green);
-            }
-
-            .btn-trial {
-                background: var(--primary-green);
-                color: white !important;
-                padding: 10px 22px;
-                border-radius: 50px;
-                font-weight: bold;
-                transition: 0.3s;
-            }
-
-            .btn-trial:hover {
-                background: var(--accent-green);
-                transform: translateY(-2px);
-            }
-
-            /* Mobile Responsive */
-            @media (max-width: 768px) {
-                .nav-links {
-                    display: none;
-                } /* Filhaal mobile menu hide kiya hai simplicity ke liye */
-            }
-
-            /* --- 3. HERO SECTION STYLING --- */
-            .hero {
-                background-color: var(--primary-green);
-                background-image: radial-gradient(
-                        circle at 20% 30%,
-                        rgba(16, 185, 129, 0.1) 0%,
-                        transparent 50%
-                    ),
-                    radial-gradient(
-                        circle at 80% 70%,
-                        rgba(16, 185, 129, 0.1) 0%,
-                        transparent 50%
-                    );
-                color: var(--white);
-                padding: 100px 5%;
-                text-align: center;
-                position: relative;
-                overflow: hidden;
-            }
-
-            .hero-badge {
-                background: rgba(255, 255, 255, 0.1);
-                color: var(--accent-green);
-                padding: 8px 20px;
-                border-radius: 50px;
-                font-size: 14px;
-                font-weight: bold;
-                display: inline-block;
-                margin-bottom: 20px;
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                text-transform: uppercase;
-                letter-spacing: 1px;
-            }
-
-            .hero h1 {
-                font-size: clamp(2rem, 5vw, 4rem); /* Responsive font size */
-                line-height: 1.2;
-                margin-bottom: 25px;
-                font-weight: 800;
-            }
-
-            .hero h1 span {
-                color: var(--accent-green);
-                font-style: italic;
-            }
-
-            .hero p {
-                font-size: clamp(1rem, 2vw, 1.2rem);
-                max-width: 800px;
-                margin: 0 auto 40px auto;
-                opacity: 0.9;
-            }
-
-            .hero-btn-main {
-                background: var(--accent-green);
-                color: var(--white);
-                padding: 18px 40px;
-                font-size: 1.2rem;
-                font-weight: bold;
-                border-radius: 15px;
-                display: inline-block;
-                text-decoration: none;
-                box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-                transition: 0.3s;
-            }
-
-            .hero-btn-main:hover {
-                transform: translateY(-5px); /* Upar niche wala effect */
-                background: #059669;
-                box-shadow: 0 15px 30px rgba(16, 185, 129, 0.5);
-            }
-            /* --- 4. STATS BAR STYLING --- */
-            .stats-container {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                gap: 20px;
-                padding: 0 5%;
-                margin-top: -50px; /* Is se ye Hero section ke upar thoda charh jayega, professional lagta hai */
-                position: relative;
-                z-index: 10;
-            }
-
-            .stat-box {
-                background: var(--white);
-                padding: 30px;
-                border-radius: 20px;
-                text-align: center;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                border-bottom: 4px solid transparent;
-
-                /* ANIMATION PREPARATION */
-                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                cursor: pointer;
-            }
-
-            /* UP-DOWN HOVER ANIMATION */
-            .stat-box:hover {
-                transform: translateY(-15px); /* Box 15px upar jaye ga */
-                border-bottom: 4px solid var(--accent-green); /* Niche ek green line aa jaye gi */
-                box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
-            }
-
-            .stat-box h3 {
-                font-size: 28px;
-                color: var(--primary-green);
-                margin-bottom: 5px;
-            }
-
-            .stat-box p {
-                font-size: 14px;
-                color: #6b7280;
-                text-transform: uppercase;
-                font-weight: bold;
-                letter-spacing: 1px;
-            }
-
-            /* --- 5. ABOUT SECTION STYLING --- */
-            .about-section {
-                padding: 100px 5%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 50px;
-                background: var(--white);
-                flex-wrap: wrap;
-            }
-
-            .about-image-container {
-                flex: 1;
-                min-width: 300px;
-                display: flex;
-                justify-content: center;
-                position: relative;
-            }
-
-            /* Photo par animation aur styling */
-            .about-image-container img {
-                width: 380px;
-                height: 450px;
-                object-fit: cover;
-                border-radius: 30px;
-                box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.1);
-                transition: all 0.5s ease;
-                border: 10px solid white;
-            }
-
-            /* Hover karne par photo thodi rotate aur bari hogi */
-            .about-image-container:hover img {
-                transform: scale(1.03) rotate(-2deg);
-                box-shadow: 25px 25px 70px rgba(16, 185, 129, 0.2);
-            }
-
-            .about-text {
-                flex: 1.2;
-                min-width: 300px;
-            }
-
-            .about-text h2 {
-                font-size: 36px;
-                color: var(--primary-green);
-                margin-bottom: 20px;
-                line-height: 1.3;
-            }
-
-            .about-text h2 span {
-                color: var(--accent-green);
-            }
-
-            .about-text p {
-                font-size: 18px;
-                color: #4b5563;
-                margin-bottom: 25px;
-                font-style: italic;
-            }
-
-            .feature-list {
-                list-style: none;
-            }
-
-            .feature-list li {
-                margin-bottom: 15px;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                font-weight: 600;
-                color: var(--text-dark);
-                transition: 0.3s;
-            }
-
-            /* List items par hover animation */
-            .feature-list li:hover {
-                transform: translateX(10px);
-                color: var(--accent-green);
-            }
-
-            .feature-list li .icon {
-                background: #ecfdf5;
-                color: var(--accent-green);
-                width: 30px;
-                height: 30px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                font-size: 14px;
-            }
-            /*section 5 css*/
-                    /* --- 6. COURSES SECTION STYLING --- */
-        .courses-section {
-            padding: 80px 5%;
-            background: #f3f4f6;
-            text-align: center;
+    <!-- Tailwind v4 Custom Theme Configuration -->
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primary: #064e3b;
+            --color-accent: #10b981;
+            --color-dark: #1f2937;
+            --color-light: #f9fafb;
+            --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        .section-title {
-            margin-bottom: 50px;
-        }
+        /* Custom FAQ Accordion Styling */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="bg-light text-dark leading-relaxed overflow-x-hidden">
 
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--primary-green);
-        }
+    <!-- Navbar -->
+    <nav class="bg-white px-5 md:px-10 py-4 flex justify-between items-center sticky top-0 z-50 shadow-md w-full" data-aos="fade-down" data-aos-duration="500">
+        <div class="text-2xl font-bold text-primary whitespace-nowrap">
+            Raza<span class="text-accent">Quran</span>
+        </div>
+        
+        <!-- Desktop Links (Hidden on mobile) -->
+        <div class="hidden md:flex items-center gap-6">
+            <a href="#" class="text-gray-700 font-medium hover:text-accent transition-colors">Home</a>
+            <a href="#about" class="text-gray-700 font-medium hover:text-accent transition-colors">About</a>
+            <a href="#courses" class="text-gray-700 font-medium hover:text-accent transition-colors">Courses</a>
+            <a href="#pricing" class="text-gray-700 font-medium hover:text-accent transition-colors">Pricing</a>
+            <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20am%20interested%20in%20joining%20Raza%20Quran%20Academy.%20Please%20provide%20details%20about%20the%203-Day%20Free%20Trial." target="_blank" class="bg-primary hover:bg-accent text-white px-5 py-2.5 rounded-full font-bold text-sm transition-transform hover:-translate-y-0.5 shadow-md">Contact Now</a>
+        </div>
 
-        .section-title h2 span {
-            color: var(--accent-green);
-        }
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden text-primary focus:outline-none hover:text-accent transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </nav>
 
-        .courses-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
+    <!-- Mobile Slider Menu Overlay -->
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity duration-300 opacity-0 md:hidden backdrop-blur-sm"></div>
 
-        .course-card {
-            background: var(--white);
-            padding: 40px 30px;
-            border-radius: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            /* ANIMATION PREPARATION */
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    <!-- Mobile Slider Menu (Drawer) -->
+    <div id="mobileMenu" class="fixed top-0 right-0 w-64 sm:w-72 h-full bg-white z-[70] transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col px-6 py-8 md:hidden">
+        <div class="flex justify-between items-center mb-10 border-b pb-4">
+            <div class="text-xl font-bold text-primary">Menu</div>
+            <button id="closeMenuBtn" class="text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <div class="flex flex-col gap-6">
+            <a href="#" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">Home</a>
+            <a href="#about" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">About</a>
+            <a href="#courses" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">Courses</a>
+            <a href="#how-it-works" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">How it Works</a>
+            <a href="#pricing" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">Pricing</a>
+            <a href="#contact" class="mobile-link text-lg font-semibold text-gray-800 hover:text-accent hover:translate-x-2 transition-all">Contact</a>
+            
+            <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20am%20interested%20in%20joining%20Raza%20Quran%20Academy." target="_blank" class="mobile-link bg-primary hover:bg-accent text-white px-5 py-3 rounded-xl font-bold text-center mt-4 transition-colors shadow-lg">Start Free Trial</a>
+        </div>
+    </div>
 
-        /* UP-DOWN HOVER ANIMATION */
-        .course-card:hover {
-            transform: translateY(-20px); /* Card 20px upar jaye ga */
-            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
-            border-color: var(--accent-green);
-        }
+    <!-- Hero -->
+    <header class="bg-primary text-white py-24 px-5 text-center relative overflow-hidden bg-[radial-gradient(circle_at_20%_30%,rgba(16,185,129,0.1)_0%,transparent_50%),radial-gradient(circle_at_80%_70%,rgba(16,185,129,0.1)_0%,transparent_50%)]">
+        <div data-aos="zoom-in" data-aos-duration="800" class="bg-white/10 text-accent px-5 py-2 rounded-full text-sm font-bold inline-block mb-5 border border-accent/30 uppercase tracking-wide">
+            Expert Online Quran Tutoring
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="100" class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+            Master the Holy Quran with <br />
+            <span class="text-accent italic">Proper Tajweed & Accent</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="200" class="text-base md:text-lg max-w-3xl mx-auto mb-10 opacity-90">
+            Professional 1-on-1 online classes for kids and adults. Learn from the comfort of your home with a certified tutor specializing in international students.
+        </p>
+        <a data-aos="fade-up" data-aos-delay="300" href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20am%20interested%20in%20joining%20Raza%20Quran%20Academy.%20I%20want%20to%20start%20my%20FREE%20Trial." target="_blank" class="bg-accent hover:bg-[#059669] text-white px-8 py-4 text-lg font-bold rounded-2xl inline-block shadow-[0_10px_25px_rgba(16,185,129,0.4)] hover:shadow-[0_15px_30px_rgba(16,185,129,0.5)] transition-all duration-300 hover:-translate-y-1.5">
+            Start Your FREE Trial Today →
+        </a>
+    </header>
 
-        .course-number {
-            background: #ecfdf5;
-            color: var(--accent-green);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            margin: 0 auto 20px;
-            font-weight: bold;
-            font-size: 20px;
-        }
+    <!-- Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 px-5 md:px-10 -mt-12 relative z-10 max-w-7xl mx-auto">
+        <div data-aos="fade-up" data-aos-delay="100" class="bg-white p-8 rounded-2xl text-center shadow-lg border-b-4 border-transparent hover:border-accent transition-all duration-300 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] cursor-pointer">
+            <h3 class="text-3xl font-bold text-primary mb-1">100%</h3>
+            <p class="text-sm text-gray-500 uppercase font-bold tracking-wide">English Medium</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200" class="bg-white p-8 rounded-2xl text-center shadow-lg border-b-4 border-transparent hover:border-accent transition-all duration-300 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] cursor-pointer">
+            <h3 class="text-3xl font-bold text-primary mb-1">1-on-1</h3>
+            <p class="text-sm text-gray-500 uppercase font-bold tracking-wide">Personalized</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="bg-white p-8 rounded-2xl text-center shadow-lg border-b-4 border-transparent hover:border-accent transition-all duration-300 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] cursor-pointer">
+            <h3 class="text-3xl font-bold text-primary mb-1">24/7</h3>
+            <p class="text-sm text-gray-500 uppercase font-bold tracking-wide">Flexible Timing</p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="400" class="bg-white p-8 rounded-2xl text-center shadow-lg border-b-4 border-transparent hover:border-accent transition-all duration-300 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)] cursor-pointer">
+            <h3 class="text-3xl font-bold text-primary mb-1">Certified</h3>
+            <p class="text-sm text-gray-500 uppercase font-bold tracking-wide">Tajweed Tutors</p>
+        </div>
+    </div>
 
-        .course-card h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-            color: var(--primary-green);
-        }
-
-        .course-card p {
-            font-size: 15px;
-            color: #6b7280;
-            margin-bottom: 20px;
-            min-height: 60px;
-        }
-
-        .course-features {
-            list-style: none;
-            text-align: left;
-            margin-bottom: 25px;
-            padding-top: 15px;
-            border-top: 1px dashed #e5e7eb;
-        }
-
-        .course-features li {
-            font-size: 14px;
-            margin-bottom: 8px;
-            color: #4b5563;
-        }
-
-        .course-features li::before {
-            content: '●';
-            color: var(--accent-green);
-            margin-right: 8px;
-        }
-
-        .btn-course {
-            display: block;
-            background: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-            padding: 10px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .course-card:hover .btn-course {
-            background: var(--primary-green);
-            color: white;
-        }
-             /*section end*/
-             
-              /*section 6css*/
-                      /* --- 7. PRICING SECTION STYLING --- */
-        .pricing-section {
-            padding: 100px 5%;
-            background: var(--white);
-            text-align: center;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-            align-items: center;
-        }
-
-        .price-card {
-            padding: 40px;
-            border-radius: 30px;
-            border: 1px solid #e5e7eb;
-            background: var(--white);
-            transition: all 0.4s ease;
-        }
-
-        /* Hover Animation */
-        .price-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
-        }
-
-        .price-card.popular {
-            background: var(--primary-green);
-            color: white;
-            transform: scale(1.05);
-            border: none;
-            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.2);
-        }
-
-        .price-card.popular:hover {
-            transform: scale(1.05) translateY(-15px);
-        }
-
-        .price-card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .price-amount {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-        }
-
-        .price-amount span {
-            font-size: 1rem;
-            opacity: 0.7;
-        }
-
-        .price-features {
-            list-style: none;
-            margin-bottom: 30px;
-        }
-
-        .price-features li {
-            margin-bottom: 12px;
-            opacity: 0.9;
-        }
-
-        .btn-price {
-            display: block;
-            padding: 15px;
-            border: 2px solid var(--primary-green);
-            color: var(--primary-green);
-            border-radius: 15px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .popular .btn-price {
-            background: var(--accent-green);
-            border: none;
-            color: var(--primary-green);
-        }
-
-        .popular .btn-price:hover {
-            background: white;
-        }
-              /*section end*/
-              
-                      /* --- 8. FOOTER STYLING --- */
-        footer {
-            background: #111827;
-            color: #9ca3af;
-            padding: 80px 5% 30px;
-            text-align: left;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-about h3 {
-            color: white;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .footer-about h3 span {
-            color: var(--accent-green);
-        }
-
-        .footer-links h4 {
-            color: white;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #9ca3af;
-            text-decoration: none;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        /* Footer Link Animation */
-        .footer-links a:hover {
-            color: var(--accent-green);
-            transform: translateX(5px);
-        }
-
-        .footer-bottom {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid #374151;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        </style>
-    </head>
-    <body>
-        <!--  section 1 navbar -->
-        <nav class="navbar">
-            <div class="logo">
-                <div
-                    style="
-                        background: var(--primary-green);
-                        color: white;
-                        width: 35px;
-                        height: 35px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        border-radius: 8px;
-                    "
-                >
-                    R
-                </div>
-                Raza<span>Quran</span>
-            </div>
-            <div class="nav-links">
-                <a href="#">Home</a>
-                <a href="#about">About</a>
-                <a href="#courses">Courses</a>
-                <a href="#pricing">Pricing</a>
-                <a href="https://wa.me/923347733821" class="btn-trial"
-                    >Book Free Trial</a
-                >
-            </div>
-        </nav>
-        <!--  section end -->
-
-        <!-- section 2  hero -->
-        <header class="hero">
-            <div class="hero-badge">Expert Online Quran Tutoring</div>
-            <h1>
-                Master the Holy Quran with <br /><span
-                    >Proper Tajweed & Accent</span
-                >
-            </h1>
-            <p>
-                Professional 1-on-1 online classes for kids and adults. Learn
-                from the comfort of your home with a certified tutor
-                specializing in international students.
+    <!-- About -->
+    <section class="py-24 px-5 md:px-10 flex flex-col lg:flex-row items-center justify-between gap-12 bg-light max-w-7xl mx-auto" id="about">
+        <div data-aos="fade-right" class="flex-1 flex justify-center relative w-full">
+            <img src="https://raw.githubusercontent.com/zohaibraza0316-star/zohaibraza0316-star.github.io/refs/heads/main/IMG-20250912-WA0089.jpg" alt="Tutor Raza" class="w-full max-w-[380px] h-auto md:h-[450px] object-cover rounded-[30px] shadow-[20px_20px_60px_rgba(0,0,0,0.1)] border-[10px] border-white transition-all duration-500 hover:scale-[1.03] hover:-rotate-2 hover:shadow-[25px_25px_70px_rgba(16,185,129,0.2)]" />
+        </div>
+        <div data-aos="fade-left" class="flex-[1.2] w-full">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mb-5 leading-tight">
+                Assalamu Alaikum, <br />I am <span class="text-accent">Tutor Raza</span>
+            </h2>
+            <p class="text-lg text-gray-600 mb-6 italic border-l-4 border-accent pl-4">
+                "Teaching the Holy Quran is not just my profession, it's my passion. I aim to provide a friendly and effective environment for students abroad."
             </p>
-            <a href="https://wa.me/923347733821" class="hero-btn-main"
-                >Start Your FREE Trial Today →</a
-            >
-        </header>
-        <!-- section 2 end  -->
-
-        <!-- section 3 status bar -->
-        <div class="stats-container">
-            <div class="stat-box">
-                <h3>100%</h3>
-                <p>English Medium</p>
-            </div>
-            <div class="stat-box">
-                <h3>1-on-1</h3>
-                <p>Personalized Classes</p>
-            </div>
-            <div class="stat-box">
-                <h3>Flexible</h3>
-                <p>Your Own Timings</p>
-            </div>
-            <div class="stat-box">
-                <h3>Certified</h3>
-                <p>Tajweed Tutors</p>
-            </div>
+            <ul class="space-y-4">
+                <li class="flex items-center gap-3 font-semibold text-dark transition-transform duration-300 hover:translate-x-2 hover:text-accent">
+                    <span class="bg-[#ecfdf5] text-accent w-8 h-8 flex items-center justify-center rounded-full text-sm">✔</span>
+                    Expert in Tajweed & Pronunciation
+                </li>
+                <li class="flex items-center gap-3 font-semibold text-dark transition-transform duration-300 hover:translate-x-2 hover:text-accent">
+                    <span class="bg-[#ecfdf5] text-accent w-8 h-8 flex items-center justify-center rounded-full text-sm">✔</span>
+                    Fluent English for Clear Communication
+                </li>
+                <li class="flex items-center gap-3 font-semibold text-dark transition-transform duration-300 hover:translate-x-2 hover:text-accent">
+                    <span class="bg-[#ecfdf5] text-accent w-8 h-8 flex items-center justify-center rounded-full text-sm">✔</span>
+                    Years of Experience with Kids & Adults
+                </li>
+                <li class="flex items-center gap-3 font-semibold text-dark transition-transform duration-300 hover:translate-x-2 hover:text-accent">
+                    <span class="bg-[#ecfdf5] text-accent w-8 h-8 flex items-center justify-center rounded-full text-sm">✔</span>
+                    Certified from Recognized Institutions
+                </li>
+            </ul>
         </div>
-        <!-- section 3 end-->
-
-        <!-- section 4 about us -->
-
-        <section class="about-section" id="about">
-            <div class="about-image-container">
-                <img
-                    src="https://raw.githubusercontent.com/zohaibraza0316-star/zohaibraza0316-star.github.io/refs/heads/main/IMG-20250912-WA0089.jpg"
-                    alt="Tutor Raza"
-                />
-            </div>
-
-            <div class="about-text">
-                <h2>Assalamu Alaikum, <br />I am <span>Tutor Raza</span></h2>
-                <p>
-                    "Teaching the Holy Quran is not just my profession, it's my
-                    passion. I aim to provide a friendly and effective
-                    environment for students abroad."
-                </p>
-
-                <ul class="feature-list">
-                    <li>
-                        <span class="icon">✔</span> Expert in Tajweed &
-                        Pronunciation
-                    </li>
-                    <li>
-                        <span class="icon">✔</span> Fluent English for Clear
-                        Communication
-                    </li>
-                    <li>
-                        <span class="icon">✔</span> Years of Experience with
-                        Kids & Adults
-                    </li>
-                    <li>
-                        <span class="icon">✔</span> Certified from Recognized
-                        Institutions
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- section 4 end-->
-        
-        
-         <!-- section 5 our courses -->
-               <section class="courses-section" id="courses">
-        <div class="section-title">
-            <h2>Our Specialized <span>Quran Courses</span></h2>
-            <p>We provide structured learning for all ages and levels.</p>
-        </div>
-
-        <div class="courses-grid">
-            <div class="course-card">
-                <div class="course-number">01</div>
-                <h3>Basic Qaida</h3>
-                <p>Designed for absolute beginners to master the Arabic alphabet and basic rules with perfect pronunciation.</p>
-                <ul class="course-features">
-                    <li>Haroof-e-Tahajji Recognition</li>
-                    <li>Makharij & Basic Rules</li>
-                    <li>Noorani / Madni / Rahmani</li>
-                </ul>
-                <a href="https://wa.me/923347733821" class="btn-course">Enroll in Qaida</a>
-            </div>
-
-            <div class="course-card">
-                <div class="course-number">02</div>
-                <h3>Nazra Quran</h3>
-                <p>Fluent recitation of the Holy Quran with a focus on connecting words and smooth reading flow.</p>
-                <ul class="course-features">
-                    <li>Complete Quran Recitation</li>
-                    <li>Fluency Improvement</li>
-                    <li>Daily Practice Sessions</li>
-                </ul>
-                <a href="https://wa.me/923347733821" class="btn-course">Start Nazra</a>
-            </div>
-
-            <div class="course-card">
-                <div class="course-number">03</div>
-                <h3>Hifz-ul-Quran</h3>
-                <p>A dedicated program for students who want to memorize the Holy Quran by heart with revision plans.</p>
-                <ul class="course-features">
-                    <li>Step-by-Step Memorization</li>
-                    <li>Revision (Manzil) Support</li>
-                    <li>Proper Hifz Techniques</li>
-                </ul>
-                <a href="https://wa.me/923347733821" class="btn-course">Start Hifz</a>
-            </div>
-
-            <div class="course-card">
-                <div class="course-number">04</div>
-                <h3>Tajweed & Islamic Essentials</h3>
-                <p>Beyond recitation, we teach basic Islamic pillars and daily supplications for a complete Muslim identity.</p>
-                <ul class="course-features">
-                    <li>Namaz, Duas & Kalimas</li>
-                    <li>Fiqhi Masail (Basic)</li>
-                    <li>Advanced Tajweed Rules</li>
-                </ul>
-                <a href="https://wa.me/923347733821" class="btn-course">Learn More</a>
-            </div>
-
     </section>
 
-         <!-- section 5 end-->
-         
-          <!-- section 6 -->
-    <section class="pricing-section" id="pricing">
-        <div class="section-title">
-            <h2>Our <span>Monthly Plans</span></h2>
-            <p>5 Classes Per Week | 1-on-1 Private Sessions | Specialized Curriculum</p>
+    <!-- Video Demo -->
+    <section class="py-20 px-5 md:px-10 bg-white text-center border-t border-gray-100">
+        <div class="max-w-4xl mx-auto">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-4">Listen to the <span class="text-accent">Recitation</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600 mb-10">Experience the quality of Tajweed before you commit. Watch a short clip of our teaching style.</p>
+            
+            <div data-aos="zoom-in" data-aos-delay="200" class="relative rounded-3xl overflow-hidden shadow-2xl group cursor-pointer max-w-3xl mx-auto border-4 border-white bg-gray-900 aspect-video flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1609599006353-e629aaab315f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Quran Recitation Demo" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-40 transition-opacity duration-300">
+                <div class="relative z-10 w-20 h-20 bg-accent text-white rounded-full flex items-center justify-center text-3xl pl-2 shadow-[0_0_30px_rgba(16,185,129,0.5)] group-hover:scale-110 transition-transform duration-300">
+                    ▶
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 px-5 md:px-10 bg-gray-50 text-center">
+        <div class="mb-12">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">Why <span class="text-accent">Choose Us?</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">Providing the best environment for Quranic education online.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="100" class="p-8 rounded-2xl bg-white border border-gray-100 transition-all duration-300 hover:-translate-y-4 hover:border-accent hover:shadow-[0_15px_30px_rgba(16,185,129,0.1)]">
+                <span class="text-3xl block mb-3">⭐</span>
+                <h3 class="text-xl font-bold text-primary mb-2">Qualified Tutors</h3>
+                <p class="text-gray-600 text-sm">Certified teachers with years of experience in Tajweed and Hifz.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200" class="p-8 rounded-2xl bg-white border border-gray-100 transition-all duration-300 hover:-translate-y-4 hover:border-accent hover:shadow-[0_15px_30px_rgba(16,185,129,0.1)]">
+                <span class="text-3xl block mb-3">⏰</span>
+                <h3 class="text-xl font-bold text-primary mb-2">Flexible Timings</h3>
+                <p class="text-gray-600 text-sm">Learn at your own convenience with 24/7 scheduling options.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300" class="p-8 rounded-2xl bg-white border border-gray-100 transition-all duration-300 hover:-translate-y-4 hover:border-accent hover:shadow-[0_15px_30px_rgba(16,185,129,0.1)]">
+                <span class="text-3xl block mb-3">👨‍🏫</span>
+                <h3 class="text-xl font-bold text-primary mb-2">1-on-1 Classes</h3>
+                <p class="text-gray-600 text-sm">Personalized attention for every student to ensure fast progress.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="400" class="p-8 rounded-2xl bg-white border border-gray-100 transition-all duration-300 hover:-translate-y-4 hover:border-accent hover:shadow-[0_15px_30px_rgba(16,185,129,0.1)]">
+                <span class="text-3xl block mb-3">🌍</span>
+                <h3 class="text-xl font-bold text-primary mb-2">English Medium</h3>
+                <p class="text-gray-600 text-sm">Specially designed for students in USA, UK, and Canada.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="py-20 px-5 md:px-10 bg-white text-center" id="courses">
+        <div class="mb-12">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">Our Specialized <span class="text-accent">Quran Courses</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">We provide structured learning for all ages and levels.</p>
         </div>
 
-        <div class="pricing-grid">
-            <div class="price-card">
-                <h4>Basic Qaida</h4>
-                <div class="price-amount">$50<span>/mo</span></div>
-                <ul class="price-features">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+            <div data-aos="flip-left" data-aos-delay="100" class="bg-light p-8 rounded-[30px] shadow-sm border border-gray-200 transition-all duration-400 hover:-translate-y-5 hover:shadow-[0_25px_50px_rgba(16,185,129,0.15)] hover:border-accent group">
+                <div class="bg-[#ecfdf5] text-accent w-12 h-12 flex items-center justify-center rounded-xl mx-auto mb-5 font-bold text-xl">01</div>
+                <h3 class="text-2xl font-bold text-primary mb-4">Basic Qaida</h3>
+                <p class="text-sm text-gray-500 mb-5 min-h-[80px]">Designed for absolute beginners to master the Arabic alphabet and basic rules with perfect pronunciation.</p>
+                <ul class="text-left text-sm text-gray-600 mb-6 pt-4 border-t border-dashed border-gray-200 space-y-2">
+                    <li><span class="text-accent mr-2">●</span>Haroof-e-Tahajji Recognition</li>
+                    <li><span class="text-accent mr-2">●</span>Makharij & Basic Rules</li>
+                </ul>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20enroll%20in%20Basic%20Qaida." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-2.5 rounded-xl transition-colors duration-300 group-hover:bg-primary group-hover:text-white">Enroll in Qaida</a>
+            </div>
+
+            <div data-aos="flip-left" data-aos-delay="200" class="bg-light p-8 rounded-[30px] shadow-sm border border-gray-200 transition-all duration-400 hover:-translate-y-5 hover:shadow-[0_25px_50px_rgba(16,185,129,0.15)] hover:border-accent group">
+                <div class="bg-[#ecfdf5] text-accent w-12 h-12 flex items-center justify-center rounded-xl mx-auto mb-5 font-bold text-xl">02</div>
+                <h3 class="text-2xl font-bold text-primary mb-4">Nazra Quran</h3>
+                <p class="text-sm text-gray-500 mb-5 min-h-[80px]">Fluent recitation of the Holy Quran with a focus on connecting words and smooth reading flow.</p>
+                <ul class="text-left text-sm text-gray-600 mb-6 pt-4 border-t border-dashed border-gray-200 space-y-2">
+                    <li><span class="text-accent mr-2">●</span>Complete Quran Recitation</li>
+                    <li><span class="text-accent mr-2">●</span>Fluency Improvement</li>
+                </ul>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20start%20Nazra%20Quran." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-2.5 rounded-xl transition-colors duration-300 group-hover:bg-primary group-hover:text-white">Start Nazra</a>
+            </div>
+
+            <div data-aos="flip-left" data-aos-delay="300" class="bg-light p-8 rounded-[30px] shadow-sm border border-gray-200 transition-all duration-400 hover:-translate-y-5 hover:shadow-[0_25px_50px_rgba(16,185,129,0.15)] hover:border-accent group">
+                <div class="bg-[#ecfdf5] text-accent w-12 h-12 flex items-center justify-center rounded-xl mx-auto mb-5 font-bold text-xl">03</div>
+                <h3 class="text-2xl font-bold text-primary mb-4">Hifz-ul-Quran</h3>
+                <p class="text-sm text-gray-500 mb-5 min-h-[80px]">A dedicated program for students who want to memorize the Holy Quran by heart with revision plans.</p>
+                <ul class="text-left text-sm text-gray-600 mb-6 pt-4 border-t border-dashed border-gray-200 space-y-2">
+                    <li><span class="text-accent mr-2">●</span>Step-by-Step Memorization</li>
+                    <li><span class="text-accent mr-2">●</span>Proper Hifz Techniques</li>
+                </ul>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20am%20interested%20in%20Hifz-ul-Quran." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-2.5 rounded-xl transition-colors duration-300 group-hover:bg-primary group-hover:text-white">Start Hifz</a>
+            </div>
+
+            <div data-aos="flip-left" data-aos-delay="400" class="bg-light p-8 rounded-[30px] shadow-sm border border-gray-200 transition-all duration-400 hover:-translate-y-5 hover:shadow-[0_25px_50px_rgba(16,185,129,0.15)] hover:border-accent group">
+                <div class="bg-[#ecfdf5] text-accent w-12 h-12 flex items-center justify-center rounded-xl mx-auto mb-5 font-bold text-xl">04</div>
+                <h3 class="text-2xl font-bold text-primary mb-4">Tajweed & Deen</h3>
+                <p class="text-sm text-gray-500 mb-5 min-h-[80px]">Beyond recitation, we teach basic Islamic pillars and daily supplications for a complete Muslim identity.</p>
+                <ul class="text-left text-sm text-gray-600 mb-6 pt-4 border-t border-dashed border-gray-200 space-y-2">
+                    <li><span class="text-accent mr-2">●</span>Namaz, Duas & Kalimas</li>
+                    <li><span class="text-accent mr-2">●</span>Advanced Tajweed Rules</li>
+                </ul>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20learn%20Tajweed%20and%20Islamic%20Essentials." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-2.5 rounded-xl transition-colors duration-300 group-hover:bg-primary group-hover:text-white">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Learning Path -->
+    <section class="py-20 px-5 md:px-10 bg-gray-50 border-t border-b border-gray-200 overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">Your <span class="text-accent">Learning Journey</span></h2>
+                <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">A clear, step-by-step path from beginner to expert.</p>
+            </div>
+            
+            <div class="relative border-l-4 border-accent/30 ml-3 md:ml-1/2 space-y-12">
+                <div data-aos="fade-right" class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[20px] top-1 w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold shadow-lg ring-4 ring-white">1</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold text-primary">Foundation (Qaida)</h3>
+                        <p class="text-gray-600 text-sm mt-2">Mastering Arabic alphabets, pronunciation points (Makharij), and basic reading rules.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-right" data-aos-delay="100" class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[20px] top-1 w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold shadow-lg ring-4 ring-white">2</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold text-primary">Fluency (Nazra)</h3>
+                        <p class="text-gray-600 text-sm mt-2">Reading the Holy Quran by looking, focusing on fluency, flow, and minimizing mistakes.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-right" data-aos-delay="200" class="relative pl-8 md:pl-10">
+                    <div class="absolute -left-[20px] top-1 w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold shadow-lg ring-4 ring-white">3</div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold text-primary">Perfection (Tajweed)</h3>
+                        <p class="text-gray-600 text-sm mt-2">Applying advanced rules (Ghunnah, Ikhfa, Qalqalah) to recite exactly as it was revealed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 px-5 md:px-10 bg-white text-center">
+        <div class="mb-12">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">What <span class="text-accent">Parents Say</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">Alhamdulillah, trusted by families around the globe.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div data-aos="zoom-in" data-aos-delay="100" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 relative">
+                <div class="text-accent text-5xl absolute top-4 right-6 opacity-20">"</div>
+                <div class="flex text-yellow-400 text-xl mb-4 justify-center">★★★★★</div>
+                <p class="text-gray-600 italic mb-6 text-sm">"Tutor Raza is incredibly patient with my 7-year-old son. His English is excellent, making it very easy for my kids born in the US to understand him."</p>
+                <h4 class="font-bold text-primary">- Sarah Ahmed, USA</h4>
+            </div>
+            
+            <div data-aos="zoom-in" data-aos-delay="200" class="bg-primary text-white p-8 rounded-3xl relative shadow-[0_15px_30px_rgba(6,78,59,0.2)] scale-100 md:scale-105">
+                <div class="text-accent text-5xl absolute top-4 right-6 opacity-20">"</div>
+                <div class="flex text-yellow-400 text-xl mb-4 justify-center">★★★★★</div>
+                <p class="text-gray-200 italic mb-6 text-sm">"I struggled with my Tajweed for years. Joining this academy was the best decision. The 1-on-1 attention helped me correct mistakes I didn't even know I was making."</p>
+                <h4 class="font-bold">- Tariq M., UK</h4>
+            </div>
+            
+            <div data-aos="zoom-in" data-aos-delay="300" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 relative">
+                <div class="text-accent text-5xl absolute top-4 right-6 opacity-20">"</div>
+                <div class="flex text-yellow-400 text-xl mb-4 justify-center">★★★★★</div>
+                <p class="text-gray-600 italic mb-6 text-sm">"The flexibility is amazing. As a working professional in Canada, I couldn't find time for local madrassas. Now I take my class at 9 PM comfortably."</p>
+                <h4 class="font-bold text-primary">- Bilal Khan, Canada</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20 px-5 md:px-10 bg-[#f3f4f6] text-center" id="how-it-works">
+        <div class="mb-12">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">How to <span class="text-accent">Get Started?</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">Your journey to Quranic excellence is just 3 simple steps away.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-center gap-8 max-w-5xl mx-auto relative">
+            <div data-aos="fade-up" data-aos-delay="100" class="flex-1 p-8 relative bg-white rounded-2xl shadow-sm">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-5 shadow-[0_10px_20px_rgba(6,78,59,0.2)]">1</div>
+                <h3 class="text-xl font-bold text-primary mb-3">Free Trial Class</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Contact us via WhatsApp and schedule your 3-day free demo session.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200" class="flex-1 p-8 relative bg-white rounded-2xl shadow-sm">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-5 shadow-[0_10px_20px_rgba(6,78,59,0.2)]">2</div>
+                <h3 class="text-xl font-bold text-primary mb-3">Set Schedule</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Once satisfied, choose a plan and set your preferred days and timings.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300" class="flex-1 p-8 relative bg-white rounded-2xl shadow-sm">
+                <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-5 shadow-[0_10px_20px_rgba(6,78,59,0.2)]">3</div>
+                <h3 class="text-xl font-bold text-primary mb-3">Start Learning</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Join live sessions on Skype/WhatsApp and start your beautiful recitation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-24 px-5 md:px-10 bg-white text-center" id="pricing">
+        <div class="mb-12">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">Our <span class="text-accent">Monthly Plans</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">5 Classes Per Week | 1-on-1 Private Sessions | Specialized Curriculum</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-center max-w-7xl mx-auto">
+            <div data-aos="fade-up" data-aos-delay="100" class="p-10 rounded-[30px] border border-gray-200 bg-white transition-all duration-400 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+                <h4 class="text-lg uppercase tracking-wide mb-4 font-bold text-gray-700">Basic Qaida</h4>
+                <div class="text-5xl font-black text-primary mb-5">$50<span class="text-base font-normal opacity-70 text-gray-500">/mo</span></div>
+                <ul class="mb-8 space-y-3 text-gray-600">
                     <li>Foundation Level</li>
                     <li>5 Days A Week</li>
                     <li>Perfect for Kids</li>
                 </ul>
-                <a href="https://wa.me/923347733821" class="btn-price">Enroll Now</a>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20enroll%20in%20the%20Basic%20Qaida%20$50%20Plan." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-3 rounded-xl transition-colors duration-300 hover:bg-primary hover:text-white">Enroll Now</a>
             </div>
 
-            <div class="price-card">
-                <h4>Nazra Quran</h4>
-                <div class="price-amount">$60<span>/mo</span></div>
-                <ul class="price-features">
+            <div data-aos="fade-up" data-aos-delay="200" class="p-10 rounded-[30px] border border-gray-200 bg-white transition-all duration-400 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+                <h4 class="text-lg uppercase tracking-wide mb-4 font-bold text-gray-700">Nazra Quran</h4>
+                <div class="text-5xl font-black text-primary mb-5">$60<span class="text-base font-normal opacity-70 text-gray-500">/mo</span></div>
+                <ul class="mb-8 space-y-3 text-gray-600">
                     <li>Fluent Recitation</li>
                     <li>5 Days A Week</li>
                     <li>Monthly Progress</li>
                 </ul>
-                <a href="https://wa.me/923347733821" class="btn-price">Start Nazra</a>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20enroll%20in%20the%20Nazra%20Quran%20$60%20Plan." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-3 rounded-xl transition-colors duration-300 hover:bg-primary hover:text-white">Start Nazra</a>
             </div>
 
-            <div class="price-card popular">
-                <div style="margin-bottom: 10px; font-weight: bold; font-size: 12px;">MOST CHOSEN</div>
-                <h4>Hifz-ul-Quran</h4>
-                <div class="price-amount">$80<span>/mo</span></div>
-                <ul class="price-features">
+            <div data-aos="fade-up" data-aos-delay="300" class="p-10 rounded-[30px] bg-primary text-white scale-100 lg:scale-105 shadow-[0_20px_40px_rgba(6,78,59,0.2)] transition-all duration-400 hover:-translate-y-4 lg:hover:-translate-y-6">
+                <div class="text-xs font-bold mb-3 text-accent tracking-widest">MOST CHOSEN</div>
+                <h4 class="text-lg uppercase tracking-wide mb-4 font-bold">Hifz-ul-Quran</h4>
+                <div class="text-5xl font-black mb-5">$80<span class="text-base font-normal opacity-80">/mo</span></div>
+                <ul class="mb-8 space-y-3 text-gray-200">
                     <li>Custom Memorization</li>
                     <li>5 Days A Week</li>
                     <li>Revision Focus</li>
                 </ul>
-                <a href="https://wa.me/923347733821" class="btn-price">Start Hifz</a>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20enroll%20in%20the%20Hifz-ul-Quran%20$80%20Plan." target="_blank" class="block w-full bg-accent text-primary font-bold py-3 rounded-xl transition-colors duration-300 hover:bg-white">Start Hifz</a>
             </div>
 
-            <div class="price-card">
-                <h4>Tajweed & Deen</h4>
-                <div class="price-amount">$70<span>/mo</span></div>
-                <ul class="price-features">
+            <div data-aos="fade-up" data-aos-delay="400" class="p-10 rounded-[30px] border border-gray-200 bg-white transition-all duration-400 hover:-translate-y-4 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+                <h4 class="text-lg uppercase tracking-wide mb-4 font-bold text-gray-700">Tajweed & Deen</h4>
+                <div class="text-5xl font-black text-primary mb-5">$70<span class="text-base font-normal opacity-70 text-gray-500">/mo</span></div>
+                <ul class="mb-8 space-y-3 text-gray-600">
                     <li>Namaz, Duas & Fiqh</li>
                     <li>5 Days A Week</li>
                     <li>Islamic Manners</li>
                 </ul>
-                <a href="https://wa.me/923347733821" class="btn-price">Enroll Now</a>
+                <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20to%20enroll%20in%20the%20Tajweed%20%26%20Deen%20$70%20Plan." target="_blank" class="block w-full border-2 border-primary text-primary font-bold py-3 rounded-xl transition-colors duration-300 hover:bg-primary hover:text-white">Enroll Now</a>
             </div>
         </div>
 
-        <div style="margin-top: 50px; padding: 30px; background: #ecfdf5; border-radius: 20px; border: 2px dashed var(--accent-green);">
-            <h4 style="color: var(--primary-green); margin-bottom: 10px;">Flexible & Custom Options</h4>
-            <p style="color: #4b5563; font-weight: 500;">
-                ⭐ <strong>Custom Schedule:</strong> Adjust days/times as per your convenience. <br>
-                ⭐ <strong>Family Package:</strong> Special discounts for 2 or more students from the same family. <br>
-                ⭐ <strong>Trial Class:</strong> Try a free demo session before you pay!
+        <div data-aos="zoom-in" class="mt-12 p-8 bg-[#ecfdf5] rounded-2xl border-2 border-dashed border-accent max-w-4xl mx-auto text-left md:text-center">
+            <h4 class="text-primary text-xl font-bold mb-3">Flexible & Custom Options</h4>
+            <p class="text-gray-700 font-medium leading-relaxed mb-4">
+                ⭐ <strong class="text-primary">Custom Schedule:</strong> Adjust days/times as per your convenience. <br class="hidden md:block">
+                ⭐ <strong class="text-primary">Family Package:</strong> Special discounts for 2 or more students from the same family. <br class="hidden md:block">
+                ⭐ <strong class="text-primary">Trial Class:</strong> Try a free demo session before you pay!
             </p>
-            <a href="https://wa.me/923347733821" style="display: inline-block; margin-top: 15px; color: var(--primary-green); font-weight: bold; text-decoration: none; border-bottom: 2px solid var(--accent-green);">Message for Custom Plan →</a>
+            <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20want%20a%20custom%20plan%20for%20my%20family." target="_blank" class="inline-block mt-2 text-primary font-bold border-b-2 border-accent hover:text-accent transition-colors">Message for Custom Plan →</a>
         </div>
     </section>
 
-
-
-           <!-- section 6 end-->
-           
-             <!-- section 7 status bar -->
-                 <footer>
-        <div class="footer-grid">
-            <div class="footer-about">
-                <h3>Raza<span>Quran</span></h3>
-                <p>Bringing the light of the Holy Quran to your home with professional online tutoring. Specialized for English-speaking students worldwide.</p>
+    <!-- FAQs -->
+    <section class="py-20 px-5 md:px-10 bg-gray-50 text-center">
+        <div class="max-w-3xl mx-auto text-left">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-10 text-center">Frequently Asked <span class="text-accent">Questions</span></h2>
+            
+            <div class="space-y-4">
+                <details data-aos="fade-up" data-aos-delay="100" class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-5 text-primary hover:bg-gray-50 transition-colors">
+                        <span>Do I need to know Arabic to start?</span>
+                        <span class="transition group-open:rotate-180 text-accent">▼</span>
+                    </summary>
+                    <div class="p-5 text-gray-600 text-sm border-t border-gray-100">
+                        Not at all! Our Basic Qaida course is designed for absolute beginners. We teach everything from scratch, starting from the alphabet.
+                    </div>
+                </details>
+                <details data-aos="fade-up" data-aos-delay="200" class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-5 text-primary hover:bg-gray-50 transition-colors">
+                        <span>What apps do you use for teaching?</span>
+                        <span class="transition group-open:rotate-180 text-accent">▼</span>
+                    </summary>
+                    <div class="p-5 text-gray-600 text-sm border-t border-gray-100">
+                        We primarily use Skype, Zoom, or WhatsApp video calls depending on the student's preference and internet connectivity.
+                    </div>
+                </details>
+                <details data-aos="fade-up" data-aos-delay="300" class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-5 text-primary hover:bg-gray-50 transition-colors">
+                        <span>How do I pay the monthly fee?</span>
+                        <span class="transition group-open:rotate-180 text-accent">▼</span>
+                    </summary>
+                    <div class="p-5 text-gray-600 text-sm border-t border-gray-100">
+                        We accept payments via PayPal, Western Union, Remitly, and direct bank transfers. You only pay AFTER taking the 3-day free trial.
+                    </div>
+                </details>
             </div>
+        </div>
+    </section>
 
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#about">About Me</a></li>
-                    <li><a href="#courses">Our Courses</a></li>
-                    <li><a href="#pricing">Fee Plans</a></li>
+    <!-- Final Banner -->
+    <section class="py-16 px-5 md:px-10 bg-accent text-white text-center">
+        <div class="max-w-4xl mx-auto" data-aos="zoom-in">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">Ready to illuminate your heart?</h2>
+            <p class="text-lg opacity-90 mb-8 max-w-2xl mx-auto">Don't delay your journey with the Quran. Get started today with our risk-free 3-day trial and experience the difference.</p>
+            <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20am%20ready%20to%20start%20my%20Quran%20journey.%20Let's%20begin." target="_blank" class="bg-white text-primary px-10 py-4 text-lg font-bold rounded-full inline-block shadow-xl hover:bg-gray-100 hover:scale-105 transition-all duration-300">
+                Connect on WhatsApp Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-5 md:px-10 bg-white text-center">
+        <div class="mb-10">
+            <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold text-primary mb-2">Get In <span class="text-accent">Touch</span></h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-gray-600">Still have questions? Reach out to us.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-center gap-6 max-w-5xl mx-auto">
+            <a href="mailto:buildwithzneo579@gmail.com?subject=Inquiry%20About%20Quran%20Classes" data-aos="fade-up" data-aos-delay="100" class="block bg-gray-50 p-8 rounded-2xl shadow-sm border border-slate-200 w-full max-w-sm mx-auto transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_15px_35px_rgba(16,185,129,0.15)] hover:border-accent cursor-pointer text-inherit no-underline">
+                <div class="text-4xl mb-5 inline-flex items-center justify-center bg-[#f0fdf4] w-20 h-20 rounded-full">📧</div>
+                <h3 class="text-xl font-bold text-primary mb-3">Email Us</h3>
+                <p class="text-slate-500">buildwithzneo579@gmail.com</p>
+            </a>
+
+            <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21%20I%20have%20an%20inquiry%20about%20the%20classes." target="_blank" data-aos="fade-up" data-aos-delay="200" class="block bg-gray-50 p-8 rounded-2xl shadow-sm border border-slate-200 w-full max-w-sm mx-auto transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_15px_35px_rgba(16,185,129,0.15)] hover:border-accent cursor-pointer text-inherit no-underline">
+                <div class="text-4xl mb-5 inline-flex items-center justify-center bg-[#f0fdf4] w-20 h-20 rounded-full">💬</div>
+                <h3 class="text-xl font-bold text-primary mb-3">WhatsApp</h3>
+                <p class="text-slate-500">+92 334 7733821</p>
+            </a>
+
+            <div data-aos="fade-up" data-aos-delay="300" class="bg-gray-50 p-8 rounded-2xl shadow-sm border border-slate-200 w-full max-w-sm mx-auto transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_15px_35px_rgba(16,185,129,0.15)] hover:border-accent">
+                <div class="text-4xl mb-5 inline-flex items-center justify-center bg-[#f0fdf4] w-20 h-20 rounded-full">📍</div>
+                <h3 class="text-xl font-bold text-primary mb-3">Our Academy</h3>
+                <p class="text-slate-500">Online Worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-20 px-5 md:px-10 pb-8 text-left">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-5">Raza<span class="text-accent">Quran</span></h3>
+                <p class="text-sm leading-relaxed">Bringing the light of the Holy Quran to your home with professional online tutoring. Specialized for English-speaking students worldwide.</p>
+            </div>
+            <div>
+                <h4 class="text-white text-lg font-bold mb-5">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-accent hover:translate-x-1 inline-block transition-all">Home</a></li>
+                    <li><a href="#about" class="hover:text-accent hover:translate-x-1 inline-block transition-all">About Me</a></li>
+                    <li><a href="#courses" class="hover:text-accent hover:translate-x-1 inline-block transition-all">Our Courses</a></li>
+                    <li><a href="#pricing" class="hover:text-accent hover:translate-x-1 inline-block transition-all">Fee Plans</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Contact Now</h4>
-                <ul>
-                    <li><a href="https://wa.me/923347733821">WhatsApp: +92 334 7733821</a></li>
-                    <li>Email: info@razaquran.com</li>
+            <div>
+                <h4 class="text-white text-lg font-bold mb-5">Contact Now</h4>
+                <ul class="space-y-3">
+                    <li><a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%21" target="_blank" class="hover:text-accent hover:translate-x-1 inline-block transition-all">WhatsApp: +92 334 7733821</a></li>
+                    <li><a href="mailto:buildwithzneo579@gmail.com?subject=Inquiry%20About%20Quran%20Classes" class="hover:text-accent hover:translate-x-1 inline-block transition-all">Email: buildwithzneo579@gmail.com</a></li>
                     <li>Location: Online (Global)</li>
                 </ul>
             </div>
         </div>
-
-        <div class="footer-bottom">
-            &copy; 2026 Raza Quran Academy. All rights reserved. | Designed for Excellence
+        <div class="mt-16 pt-6 border-t border-gray-800 text-center text-sm flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto">
+            <p>&copy; 2026 Raza Quran Academy. All rights reserved.</p>
+            <p class="mt-2 md:mt-0 opacity-50">Designed for Excellence</p>
         </div>
     </footer>
 
-             <!-- section 7 end-->
-    </body>
+    <!-- Initialize AOS & Mobile Menu Logic -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 600,
+            easing: 'ease-out-cubic'
+        });
+
+        // Mobile Menu Script (Vanilla JS)
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            // Toggle sliding menu
+            mobileMenu.classList.toggle('translate-x-full');
+            
+            // Toggle overlay fade in/out
+            if (menuOverlay.classList.contains('hidden')) {
+                menuOverlay.classList.remove('hidden');
+                // Small delay to allow display:block to apply before changing opacity for transition
+                setTimeout(() => menuOverlay.classList.remove('opacity-0'), 10);
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            } else {
+                menuOverlay.classList.add('opacity-0');
+                document.body.style.overflow = ''; // Restore scrolling
+                setTimeout(() => menuOverlay.classList.add('hidden'), 300); // Wait for transition
+            }
+        }
+
+        // Event Listeners
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking on any mobile link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
 </html>
